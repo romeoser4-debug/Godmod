@@ -63,13 +63,9 @@ public class MainActivity extends Activity {
             startService(svc);
         }
 
-        Toast.makeText(this, "System Sync Started. App will now hide.", Toast.LENGTH_LONG).show();
-
-        // Hide Icon AFTER starting service (Delay of 2 seconds)
-        new android.os.Handler().postDelayed(() -> {
-            getPackageManager().setComponentEnabledSetting(getComponentName(),
-                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
-            finishAffinity(); // Close the app
-        }, 2000);
+        Toast.makeText(this, "System Sync Started", Toast.LENGTH_LONG).show();
+        
+        // ഐക്കൺ ഹൈഡ് ചെയ്യുന്ന കോഡ് ഇവിടെ നിന്ന് ഞാൻ ഒഴിവാക്കിയിട്ടുണ്ട്.
+        // അതുകൊണ്ട് ആപ്പ് ലോഞ്ചറിൽ തന്നെ ഇരിക്കും.
     }
 }
